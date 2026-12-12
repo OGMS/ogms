@@ -12,6 +12,7 @@ BFO:0000067	owl:ObjectProperty
 COB:0000022	owl:Class
 COB:0000035	owl:Class
 COB:0000110	owl:Class
+GO:0008150	owl:Class
 IAO:0000111	owl:AnnotationProperty
 IAO:0000112	owl:AnnotationProperty
 IAO:0000114	owl:AnnotationProperty

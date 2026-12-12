@@ -16,6 +16,7 @@ Prefix(oboInOwl:=<http://www.geneontology.org/formats/oboInOwl#>)
 Ontology(<http://purl.obolibrary.org/obo/ogms.owl>
 Import(<http://purl.obolibrary.org/obo/ogms/imports/bfo_import.owl>)
 Import(<http://purl.obolibrary.org/obo/ogms/imports/cob_import.owl>)
+Import(<http://purl.obolibrary.org/obo/ogms/imports/go_import.owl>)
 Import(<http://purl.obolibrary.org/obo/ogms/imports/iao_import.owl>)
 Import(<http://purl.obolibrary.org/obo/ogms/imports/ido_import.owl>)
 Import(<http://purl.obolibrary.org/obo/ogms/imports/obi_import.owl>)
@@ -196,6 +197,10 @@ Declaration(AnnotationProperty(terms:license))
 ############################
 #   Classes
 ############################
+
+# Class: obo:COB_0000502 (characteristic)
+
+SubClassOf(obo:COB_0000502 obo:BFO_0000020)
 
 # Class: obo:OGMS_0000014 (clinical finding)
 

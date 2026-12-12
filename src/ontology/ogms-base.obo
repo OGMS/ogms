@@ -1,15 +1,976 @@
 format-version: 1.2
-data-version: ogms/releases/2025-07-02/ogms-base.owl
-idspace: dce http://purl.org/dc/elements/1.1/ 
-idspace: dcterms http://purl.org/dc/terms/ 
+data-version: ogms/releases/2026-12-12/ogms-base.owl
+idspace: dc http://purl.org/dc/elements/1.1/ 
+idspace: foaf http://xmlns.com/foaf/0.1/ 
+idspace: oboInOwl http://www.geneontology.org/formats/oboInOwl# 
+idspace: protege http://protege.stanford.edu/plugins/owl/protege# 
+idspace: rdf1 http://www.w3.org/2002/07/owl#versionIRI%20rdf: 
+idspace: terms http://purl.org/dc/terms/ 
+remark: The Ontology for General Medical Science (OGMS) is based on the papers Toward an Ontological Treatment of Disease and Diagnosis and On Carcinomas and Other Pathological Entities. The ontology attempts to address some of the issues raised at the Workshop on Ontology of Diseases (Dallas, TX). OGMS was formerly called the clinical phenotype ontology. Terms from OGMS hang from the Basic Formal Ontology.\n\nThe latest version of OGMS is available at http://purl.obolibrary.org/obo/ogms.owl\n\nThe OGMS developer site is https://github.com/OGMS/ogms\n\nIf you are interested in participating in the development of OGMS, please send email to matthew.diller@nih.gov
 ontology: ogms/ogms-base
-property_value: dce:type IAO:8000001
-property_value: dcterms:description "None" xsd:string
-property_value: dcterms:license https://creativecommons.org/licenses/unspecified
-property_value: dcterms:title "The Ontology for General Medical Science" xsd:string
-property_value: owl:versionInfo "2025-07-02" xsd:string
+property_value: dc:contributor "Matthew Diller" xsd:string
+property_value: dc:creator "Alan Ruttenberg" xsd:string
+property_value: dc:creator "Albert Goldfain" xsd:string
+property_value: dc:creator "Anand Kumar" xsd:string
+property_value: dc:creator "Barry Smith" xsd:string
+property_value: dc:creator "Bill Hogan" xsd:string
+property_value: dc:creator "Brian Aevermann" xsd:string
+property_value: dc:creator "Cornelius Rosse" xsd:string
+property_value: dc:creator "Daniel Merico" xsd:string
+property_value: dc:creator "Jie Zheng" xsd:string
+property_value: dc:creator "Lindsay Cowell" xsd:string
+property_value: dc:creator "Richard Scheuermann" xsd:string
+property_value: dc:creator "Sivaram Arabandi" xsd:string
+property_value: dc:creator "Werner Ceusters" xsd:string
+property_value: dc:date "2009-08-07" xsd:string
+property_value: dc:description "The Ontology for General Medical Science (OGMS) is an ontology of entities involved in a clinical encounter. OGMS includes very general terms that are used across medical disciplines, including: 'disease', 'disorder', 'disease course', 'diagnosis', 'patient', and 'healthcare provider'. OGMS uses the Basic Formal Ontology (BFO) as an upper-level ontology. The scope of OGMS is restricted to humans, but many terms can be applied to a variety of organisms. OGMS provides a formal theory of disease that can be further elaborated by specific disease ontologies. This theory is implemented using OWL-DL and OBO Relation Ontology relations and is available in OWL and OBO formats.\n\nOGMS is based on the papers Toward an Ontological Treatment of Disease and Diagnosis and On Carcinomas and Other Pathological Entities. The ontology attempts to address some of the issues raised at the Workshop on Ontology of Diseases (Dallas, TX) and the Signs, Symptoms, and Findings Workshop(Milan, Italy). OGMS was formerly called the clinical phenotype ontology. Terms from OGMS hang from the Basic Formal Ontology." xsd:string
+property_value: dc:title "Ontology for General Medical Science" xsd:string
+property_value: dc:type IAO:8000001
+property_value: owl:versionInfo "2026-12-12" xsd:string
+property_value: terms:license "http://creativecommons.org/licenses/by/4.0/" xsd:string
 
 [Term]
-id: OGMS:0000000
-name: root node
+id: OGMS:0000014
+name: clinical finding
+def: "A representation that is either the output of a clinical history taking or a physical examination or an image finding, or some combination thereof." []
+is_a: OGMS:0000123 ! clinical data item
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2010-07-19T10:18:02Z" xsd:string
+
+[Term]
+id: OGMS:0000015
+name: clinical history
+def: "A series of statements representing health-relevant qualities of a patient and of a patient's family." []
+is_a: OGMS:0000123 ! clinical data item
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2010-07-19T10:18:59Z" xsd:string
+
+[Term]
+id: OGMS:0000016
+name: clinical picture
+def: "A representation of clinically significant bodily components, dispositions, and/or bodily processes of a human being that is inferred from relevant clinical findings." []
+is_a: OGMS:0000123 ! clinical data item
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2010-07-19T10:20:20Z" xsd:string
+
+[Term]
+id: OGMS:0000017
+name: clinical finding from image
+def: "An interpretation of an image that is the output of a clinical evaluation and supports an inference to an assertion about some quality of a patient." []
+is_a: OGMS:0000014 ! clinical finding
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T10:21:10Z" xsd:string
+
+[Term]
+id: OGMS:0000018
+name: laboratory finding
+def: "A representation of a quality of a specimen that is the output of a laboratory test and that can support an inference to an assertion about some quality of the patient." []
+is_a: OGMS:0000014 ! clinical finding
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T10:21:58Z" xsd:string
+
+[Term]
+id: OGMS:0000019
+name: preclinical finding
+def: "A representation of a quality of a patient that is (1) recorded by a clinician because the quality is hypothesized to be of clinical significance and (2) refers to qualities obtaining in the patient prior to their becoming detectable in a clinical history taking or physical examination." []
+is_a: IAO:0000027
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T10:22:44Z" xsd:string
+
+[Term]
+id: OGMS:0000020
+name: symptom
+def: "A process experienced by the patient, which can only be experienced by the patient, that is hypothesized to be clinically relevant." []
+is_a: BFO:0000015
+property_value: IAO:0000116 "note: defined class" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2010-11-18T11:02:10Z\nUpdated: 2020-07-06" xsd:string
+
+[Term]
+id: OGMS:0000022
+name: manifestation of a disease
+def: "A quality of a patient that is (a) a deviation from clinical normality that exists in virtue of the realization of a disease and (b) is observable." []
+is_a: BFO:0000019
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:12:33Z" xsd:string
+
+[Term]
+id: OGMS:0000023
+name: phenotype
+def: "A (combination of) quality(ies) of an organism determined by the interaction of its genetic make-up and environment that differentiates specific instances of a species from other instances of the same species." []
+is_a: BFO:0000019
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2010-07-19T11:13:49Z" xsd:string
+
+[Term]
+id: OGMS:0000024
+name: obsolete_sign
+comment: The class sign has been replaced by three seperate classes which reflect the different types of signs possible.
+is_obsolete: true
+
+[Term]
+id: OGMS:0000025
+name: clinical manifestation of a disease
+def: "A manifestation of a disease that is detectable in a clinical history taking or physical examination." []
+is_a: OGMS:0000022 ! manifestation of a disease
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:15:43Z" xsd:string
+
+[Term]
+id: OGMS:0000026
+name: preclinical manifestation of a disease
+def: "A manifestation of a disease that exists prior to the time at which it would be detected in a clinical history taking or physical examination, if the patient were to present to a clinician. A realization of a disease that exists prior to its becoming detectable in a clinical history taking or physical examination." []
+is_a: OGMS:0000022 ! manifestation of a disease
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:16:50Z" xsd:string
+
+[Term]
+id: OGMS:0000027
+name: clinical phenotype
+def: "A clinically abnormal phenotype." []
+is_a: OGMS:0000023 ! phenotype
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:18:05Z" xsd:string
+
+[Term]
+id: OGMS:0000028
+name: disease phenotype
+def: "A clinically abnormal phenotype that is characteristic of a single disease." []
+is_a: OGMS:0000023 ! phenotype
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:18:39Z" xsd:string
+
+[Term]
+id: OGMS:0000029
+name: vital sign
+def: "A physical sign in which a non-zero value is standardly considered to be an indication that the organism is alive." []
+is_a: OGMS:0000129 ! physical sign
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:19:17Z" xsd:string
+
+[Term]
+id: OGMS:0000030
+name: predisposition to disease of type X
+def: "A disposition in an organism that constitutes an increased risk of the organism's subsequently developing the disease X." []
+is_a: BFO:0000016
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:20:25Z" xsd:string
+
+[Term]
+id: OGMS:0000031
+name: disease
+def: "A disposition (i) to undergo pathological processes that (ii) exists in an organism because of one or more disorders in that organism." []
+is_a: BFO:0000016
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:21:20Z" xsd:string
+
+[Term]
+id: OGMS:0000032
+name: homeostasis
+is_a: BFO:0000016
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:22:01Z" xsd:string
+
+[Term]
+id: OGMS:0000033
+name: genetic predisposition to disease of type X
+def: "A predisposition to disease of type X whose physical basis is a constitutional abnormality in an organism's genome. This abnormality is the physical basis for the increased risk of acquiring the disease X." []
+is_a: OGMS:0000030 ! predisposition to disease of type X
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:23:07Z" xsd:string
+
+[Term]
+id: OGMS:0000034
+name: acquired genetic disease
+def: "A disease whose physical basis is an acquired genetic disorder." []
+is_a: OGMS:0000031 ! disease
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:24:05Z" xsd:string
+
+[Term]
+id: OGMS:0000035
+name: constitutional genetic disease
+def: "A disease whose physical basis is a constitutional genetic disorder." []
+is_a: OGMS:0000031 ! disease
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:24:59Z" xsd:string
+
+[Term]
+id: OGMS:0000037
+name: altered homeostasis
+def: "Homeostasis that is clinically abnormal for an organism of a given type and age in a given environment." []
+is_a: OGMS:0000032 ! homeostasis
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:26:44Z" xsd:string
+
+[Term]
+id: OGMS:0000038
+name: normal homeostasis
+def: "Homeostasis of a type that is not clinically abnormal." []
+is_a: OGMS:0000032 ! homeostasis
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:27:28Z" xsd:string
+
+[Term]
+id: OGMS:0000039
+name: configuration
+def: "A quality which is an spatial arrangement or distribution of a(n) independent continuant(s) across a Three Dimensional Region." []
+is_a: BFO:0000019
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:36:24Z" xsd:string
+
+[Term]
+id: OGMS:0000040
+name: pathological physical configuration
+def: "A configuration which deviates in some way from a canonical configuration for a particular organism." []
+is_a: OGMS:0000039 ! configuration
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:36:58Z" xsd:string
+
+[Term]
+id: OGMS:0000045
+name: disorder
+def: "A material entity which is clinically abnormal and part of an extended organism. Disorders are the physical basis of disease." []
+is_a: BFO:0000040
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:39:44Z" xsd:string
+
+[Term]
+id: OGMS:0000046
+name: epigenetic disorder
+def: "A disorder whose etiology involves (1) a modification to the patient's genomic DNA which leads to alterations in the normal expression pattern of the genome, but is (2) not a change in the nucleotide sequence." []
+is_a: OGMS:0000045 ! disorder
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:40:27Z" xsd:string
+
+[Term]
+id: OGMS:0000047
+name: genetic disorder
+def: "A disorder whose etiology involves an abnormality in the nucleotide sequence of an organism's genome." []
+is_a: OGMS:0000045 ! disorder
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:41:14Z" xsd:string
+
+[Term]
+id: OGMS:0000050
+name: acquired genetic disorder
+def: "A genetic disorder acquired by a single cell in an organism that leads to a population of cells within the organism bearing the disorder." []
+is_a: OGMS:0000047 ! genetic disorder
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:43:09Z" xsd:string
+
+[Term]
+id: OGMS:0000051
+name: constitutional genetic disorder
+def: "A genetic disorder inherited during conception that is part of all cells in the organism." []
+is_a: OGMS:0000047 ! genetic disorder
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:43:44Z" xsd:string
+
+[Term]
+id: OGMS:0000055
+name: clinical history taking
+def: "A health care process in which a clinician elicits a description of previous sign and symptoms of disease from a patient or from a third party who is reporting on behalf of the patient." []
+is_a: OGMS:0000108 ! health care process assay
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:49:16Z" xsd:string
+
+[Term]
+id: OGMS:0000056
+name: clinical laboratory test
+def: "A measurement assay that has as input a patient-derived specimen and as output a data item that is about a quality of the specimen." []
+is_a: OGMS:0000108 ! health care process assay
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:49:49Z" xsd:string
+
+[Term]
+id: OGMS:0000057
+name: physical examination
+def: "A sequence of acts of observing and measuring qualities of a patient performed by a clinician; measurements may occur with and without elicitation." []
+is_a: OGMS:0000108 ! health care process assay
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2010-07-19T11:50:18Z" xsd:string
+
+[Term]
+id: OGMS:0000059
+name: etiological process
+def: "A process in an organism that leads to a subsequent disorder." []
+is_a: BFO:0000015
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:53:07Z" xsd:string
+
+[Term]
+id: OGMS:0000060
+name: bodily process
+is_a: BFO:0000015
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:53:49Z" xsd:string
+
+[Term]
+id: OGMS:0000061
+name: pathological bodily process
+def: "A bodily process that is clinically abnormal." []
+is_a: OGMS:0000060 ! bodily process
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:54:29Z" xsd:string
+
+[Term]
+id: OGMS:0000063
+name: disease course
+def: "The totality of all processes through which a given disease instance is realized." []
+is_a: BFO:0000015
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:55:44Z" xsd:string
+
+[Term]
+id: OGMS:0000064
+name: chronic disease course
+def: "A disease course that (a) does not terminate in a return to normal homeostasis and (b) would, absent intervention, fall within abnormal homeostatic range." []
+is_a: OGMS:0000063 ! disease course
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:56:26Z\n\n10212020\n\nfor definition use: \nhttp://purl.obolibrary.org/obo/PATO_0001863" xsd:string
+
+[Term]
+id: OGMS:0000065
+name: progressive disease course
+def: "A disease course that (a) does not terminate in a return to normal homeostasis and (b) would, absent intervention, involve an increasing deviation from homeostasis." []
+is_a: OGMS:0000063 ! disease course
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:57:09Z" xsd:string
+
+[Term]
+id: OGMS:0000066
+name: transient disease course
+def: "A disease course that terminates in a return to normal homeostasis." []
+is_a: OGMS:0000063 ! disease course
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:57:44Z" xsd:string
+
+[Term]
+id: OGMS:0000067
+name: _undefined primitive term
+is_a: BFO:0000001
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:58:22Z" xsd:string
+
+[Term]
+id: OGMS:0000069
+name: clinically abnormal
+is_a: OGMS:0000067 ! _undefined primitive term
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T11:59:24Z" xsd:string
+
+[Term]
+id: OGMS:0000070
+name: physical basis
+is_a: OGMS:0000067 ! _undefined primitive term
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T12:00:09Z" xsd:string
+
+[Term]
+id: OGMS:0000071
+name: realization
+is_a: OGMS:0000067 ! _undefined primitive term
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T12:00:39Z" xsd:string
+
+[Term]
+id: OGMS:0000073
+name: diagnosis
+def: "The representation of a conclusion of a diagnostic process." []
+is_a: OGMS:0000123 ! clinical data item
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-23T12:42:23Z" xsd:string
+
+[Term]
+id: OGMS:0000074
+name: normal value
+def: "A value for a quality reported in a lab report and asserted by the testing lab or the kit manufacturer to be normal based on a statistical treatment of values from a reference population." []
+is_a: BFO:0000031
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/medo/Disease_and_Diagnosis.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-06-26T10:31:34Z" xsd:string
+
+[Term]
+id: OGMS:0000077
+name: pathological formation
+is_a: BFO:0000040
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/bio/ISMB/ISMB_Bio-ontologies.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-07-13T02:14:59Z" xsd:string
+
+[Term]
+id: OGMS:0000078
+name: pathological anatomical structure
+def: "An anatomical structure (FMA) is pathological whenever (1) it has come into being as a result of changes in some pre-existing canonical anatomical structure, (2) through processes other than the expression of the normal complement of genes of an organism of the given type, and (3) is predisposed to have health-related consequences for the organism in question manifested by symptoms and signs." []
+is_a: BFO:0000040
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/bio/ISMB/ISMB_Bio-ontologies.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-07-13T02:14:05Z" xsd:string
+
+[Term]
+id: OGMS:0000079
+name: portion of pathological body substance
+is_a: BFO:0000040
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/bio/ISMB/ISMB_Bio-ontologies.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-07-13T02:15:17Z" xsd:string
+
+[Term]
+id: OGMS:0000080
+name: pathological transformation
+def: "A pathological bodily process in which a canonical anatomical structure becomes a pathological anatomical structure." []
+is_a: OGMS:0000061 ! pathological bodily process
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/bio/ISMB/ISMB_Bio-ontologies.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-07-13T02:17:07Z" xsd:string
+
+[Term]
+id: OGMS:0000081
+name: pathological derivation
+def: "A pathological bodily process in which matter is reorganized in such a way as to give rise to new pathological formations which take the place of entities existing earlier." []
+is_a: OGMS:0000061 ! pathological bodily process
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/bio/ISMB/ISMB_Bio-ontologies.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-07-13T02:17:24Z" xsd:string
+
+[Term]
+id: OGMS:0000082
+name: pathological invasion
+is_a: OGMS:0000061 ! pathological bodily process
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "http://ontology.buffalo.edu/bio/ISMB/ISMB_Bio-ontologies.pdf" xsd:string
+property_value: IAO:0000232 "creation date: 2009-07-13T02:17:47Z" xsd:string
+
+[Term]
+id: OGMS:0000083
+name: physical examination finding
+is_a: OGMS:0000014 ! clinical finding
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2009-11-24T04:51:11Z" xsd:string
+
+[Term]
+id: OGMS:0000084
+name: organism population
+def: "An aggregate of organisms of the same type." []
+is_a: BFO:0000040
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2009-11-24T04:51:11Z" xsd:string
+
+[Term]
+id: OGMS:0000085
+name: pain
+def: "A bodily process in an organism S involving two integrated levels: (a) activation of the nociceptive system and associated emotion generating brain components of S, and (b) a simultaneous aversive sensory and emotional experience on the part of S, where (b) is phenomenologically similar to the sort of aversive experience involved in pain with concordant tissue damage." []
+is_a: OGMS:0000020 ! symptom
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000119 "https://philarchive.org/rec/SMITAO-12" xsd:string
+property_value: IAO:0000232 "creation date: 2009-11-24T04:51:11Z" xsd:string
+
+[Term]
+id: OGMS:0000086
+name: syndrome
+def: "A pattern of signs and symptoms that typically co-occur." []
+is_a: BFO:0000019
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2009-11-24T04:51:11Z" xsd:string
+
+[Term]
+id: OGMS:0000087
+name: extended organism
+def: "An object aggregate consisting of an organism and all material entities located within the organism, overlapping the organism, or occupying sites formed in part by the organism." []
+is_a: BFO:0000040
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2010-01-25T04:51:11Z" xsd:string
+
+[Term]
+id: OGMS:0000088
+name: patient symptom report
+def: "A communication from a patient about something they perceive as being abnormal about their body or life." []
+is_a: IAO:0000030
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2010-01-25T04:51:11Z" xsd:string
+
+[Term]
+id: OGMS:0000089
+name: congenital disorder
+def: "A structurally anomalous part of an organism acquired during fetal development and present at birth (but not necessarily hereditary) which is hypothesized to be harmful for the organism." []
+is_a: BFO:0000040
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000118 "congenital malformation" xsd:string
+property_value: IAO:0000232 "creation date: 2010-03-31T04:51:11Z" xsd:string
+
+[Term]
+id: OGMS:0000090
+name: treatment
+def: "A planned process whose completion is hypothesized by a health care provider to eliminate, prevent, or alleviate a disorder, the signs and symptoms of a disorder, or a pathological process" []
+synonym: "medical intervention" EXACT []
+is_a: OGMS:0000096 ! health care process
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2010-03-31T04:51:11Z" xsd:string
+
+[Term]
+id: OGMS:0000091
+name: convalescence
+def: "A processual entity during which a patient participating in a disease course gradually returns to participating in a canonical life course." []
+is_a: BFO:0000015
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2010-03-31T04:51:11Z" xsd:string
+
+[Term]
+id: OGMS:0000092
+name: life course
+def: "A process which has as parts all the processes in which a given organism is participant." []
+is_a: BFO:0000015
+property_value: IAO:0000117 "Albert Goldfain\nRichard Scheuermann\nSagar Jain" xsd:string
+property_value: IAO:0000232 "creation date: 2010-03-31T04:51:11Z\n\nEDIT: 10 NOV 2015" xsd:string
+
+[Term]
+id: OGMS:0000093
+name: prognosis
+def: "A hypothesis about some future part of a disease course." []
+is_a: IAO:0000027
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2010-03-31T12:42:23Z" xsd:string
+
+[Term]
+id: OGMS:0000094
+name: acute disease course
+def: "A disease course with an acute onset" []
+is_a: OGMS:0000063 ! disease course
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2010-07-19T11:57:44Z\n\n10212020\n\nfor definition use\n\nhttp://purl.obolibrary.org/obo/PATO_0000389" xsd:string
+
+[Term]
+id: OGMS:0000095
+name: inflammatory process
+def: "A bodily process caused by some disorder that results in recruitment of leukocytes into a localized tissue site, typically causing localized pain and swelling." []
+is_a: OGMS:0000060 ! bodily process
+property_value: IAO:0000117 "Albert Goldfain\nRichard Scheuermann\nSagar Jain" xsd:string
+property_value: IAO:0000232 "creation date: 2010-07-19T11:57:44Z\n\nUpdated: 10 NOV 2015" xsd:string
+
+[Term]
+id: OGMS:0000096
+name: health care process
+def: "A planned process with the objective to improve or maintain the health status of a patient that directly involves the treatment, diagnosis, or prevention of disease or injury of a patient" []
+is_a: COB:0000035
+property_value: IAO:0000117 "Albert Goldfain\nSagar Jain" xsd:string
+property_value: IAO:0000232 "creation date: 2011-02-21T09:57:44Z\neditor date: 2017-04-18" xsd:string
+
+[Term]
+id: OGMS:0000097
+name: health care encounter
+def: "A temporally-connected health care process that has as participants an organization or person realizing the health care provider role and a person realizing the patient role.  The health care provider role and patient are realized during the health care encounter" []
+is_a: OGMS:0000096 ! health care process
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2011-02-21T09:57:44Z" xsd:string
+
+[Term]
+id: OGMS:0000098
+name: hospitalization
+def: "A health care process in which a person is admitted to a hospital for treatment, diagnosis, or monitoring." []
+is_a: OGMS:0000096 ! health care process
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2011-02-21T09:57:44Z" xsd:string
+
+[Term]
+id: OGMS:0000099
+name: outpatient encounter
+is_a: OGMS:0000097 ! health care encounter
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2011-02-21T09:57:44Z" xsd:string
+
+[Term]
+id: OGMS:0000100
+name: inpatient encounter
+def: "A health care encounter involving a patient who has been admitted to a health care facility and remains in a hospital facility for at least one night." []
+is_a: OGMS:0000097 ! health care encounter
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2011-02-21T09:57:44Z" xsd:string
+
+[Term]
+id: OGMS:0000101
+name: emergency department encounter
+def: "A health care encounter in which care is provided for undifferentiated and unscheduled patients with illnesses or injuries requiring immediate medical attention." []
+is_a: OGMS:0000097 ! health care encounter
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2011-02-21T09:57:44Z" xsd:string
+
+[Term]
+id: OGMS:0000102
+name: injury
+def: "A disorder that involves some structural damage that is immediately caused by a catastrophic external force." []
+is_a: OGMS:0000045 ! disorder
+property_value: IAO:0000116 "At the scale of organism (as opposed to the cellular scale or the population scale), an injury is typically the result of a catastrophic event. Consider the implications of making 'injury' a subtype of 'disorder'.\n\nNote: Adopted subtype of disorder, and injury can occur at the scale of organism down to cellular level." xsd:string
+property_value: IAO:0000117 "Albert Goldfain\nSagar Jain" xsd:string
+property_value: IAO:0000232 "creation date: 2011-09-20T09:57:44Z\nedited date: 30 SEPT 2015" xsd:string
+
+[Term]
+id: OGMS:0000103
+name: disease prophylaxis
+def: "A planned process whose completion is hypothesized by a health care provider to reduce the risk of developing a disorder or the signs and symptoms of a disorder." []
+is_a: COB:0000035
+property_value: IAO:0000116 "Whether or not 'prophylaxis' and 'treatment' classes are disjoint is an open question." xsd:string
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2011-09-20T09:57:44Z" xsd:string
+
+[Term]
+id: OGMS:0000104
+name: diagnostic process
+def: "A health care process that involves the interpretation of a clinical picture from a given patient (input) and the assertion to the effect that the patient has a disease, disorder, or syndrome of a certain type, or none of these (output)." []
+is_a: OGMS:0000096 ! health care process
+property_value: IAO:0000117 "Albert Goldfain" xsd:string
+property_value: IAO:0000232 "creation date: 2011-09-20T09:57:44Z" xsd:string
+
+[Term]
+id: OGMS:0000105
+name: relapse
+def: "A disease stage which is preceded by a remission and characterized by the return of a manifestation of a disease." []
+is_a: OBI:0000278
+property_value: dc:date "10 NOV 2015" xsd:string
+property_value: IAO:0000116 "A pathological bodily process which is part of a disease couse that occurs after an incomplete remission and that is similar to earlier parts of the disease course." xsd:string
+property_value: IAO:0000117 "Albert Goldfain\nRichard Scheuermann\nSagar Jain" xsd:string
+property_value: IAO:0000118 "recurrent" xsd:string
+
+[Term]
+id: OGMS:0000106
+name: remission
+def: "A disease stage which is characterized by the lack of a manifestation of a disease" []
+is_a: OBI:0000278
+property_value: dc:date "10 NOV 2015" xsd:string
+property_value: IAO:0000116 "A part of a disease course in which the extent or rate of change of the signs and symptoms of a disorder has decreased." xsd:string
+property_value: IAO:0000117 "Albert Goldfain\nRichard Scheuermann\nSagar Jain" xsd:string
+
+[Term]
+id: OGMS:0000107
+name: ancillary health care process
+def: "A planned process that has the objective to support the objective of a health care process without directly involving the treatment, diagnosis, or prevention of disease or injury of a patient." []
+is_a: COB:0000035
+property_value: dc:date "2017-04-18" xsd:string
+property_value: dc:publisher "Sagar Jain" xsd:string
+
+[Term]
+id: OGMS:0000108
+name: health care process assay
+def: "A health care process with the objective to produce information about the material entity that is the evaluant, by physically examining it or its proxies." []
+is_a: OGMS:0000096 ! health care process
+property_value: dc:date "creation: 16MAY2017" xsd:string
+property_value: dc:publisher "Sagar Jain" xsd:string
+
+[Term]
+id: OGMS:0000109
+name: health care process biomaterial transformation
+def: "A health care process which results in physical changes in a specified input material" []
+is_a: OGMS:0000096 ! health care process
+property_value: dc:date "creation: 16MAY2017" xsd:string
+property_value: dc:publisher "Sagar Jain" xsd:string
+
+[Term]
+id: OGMS:0000110
+name: health care process data transformation
+def: "A health care process that produces output from input data" []
+is_a: OGMS:0000096 ! health care process
+property_value: dc:date "creation: 16MAY2017" xsd:string
+property_value: dc:publisher "Sagar Jain" xsd:string
+
+[Term]
+id: OGMS:0000111
+name: prophylactic treatment
+def: "A treatment whose completion is hypothesized by a health care provider to prevent the signs and symptoms of a disorder or pathological process." []
+synonym: "preventive intervention" EXACT []
+is_a: OGMS:0000090 ! treatment
+property_value: IAO:0000232 "Creation date: 2018-11-27" xsd:string
+
+[Term]
+id: OGMS:0000112
+name: therapeutic procedure
+def: "A treatment whose completion is hypothesized by a health care provider to eliminate a disorder or to alleviate the signs and symptoms of a disorder or pathological process." []
+is_a: OGMS:0000090 ! treatment
+property_value: IAO:0000232 "Creation data: 2018-11-27" xsd:string
+
+[Term]
+id: OGMS:0000113
+name: chemotherapy procedure
+def: "A therapeutic procedure that uses synthetic or naturally-occurring chemicals" []
+is_a: OGMS:0000112 ! therapeutic procedure
+property_value: IAO:0000232 "creation date: 2018-11-27" xsd:string
+
+[Term]
+id: OGMS:0000114
+name: immunotherapy procedure
+def: "A therapeutic procedure that uses immune system derived entities." []
+is_a: OGMS:0000112 ! therapeutic procedure
+property_value: IAO:0000232 "creation date: 2018-11-27" xsd:string
+
+[Term]
+id: OGMS:0000115
+name: physical therapy procedure
+def: "A therapeutic procedure that uses physical conditioning" []
+is_a: OGMS:0000112 ! therapeutic procedure
+property_value: IAO:0000232 "creation date: 2018-11-27" xsd:string
+
+[Term]
+id: OGMS:0000116
+name: radiation therapy procedure
+def: "A therapeutic procedure that uses radiation." []
+is_a: OGMS:0000112 ! therapeutic procedure
+property_value: IAO:0000232 "creation date: 2018-11-27" xsd:string
+
+[Term]
+id: OGMS:0000117
+name: asymptomatic
+def: "A disease stage characterized by the lack of symptoms associated with a given disease" []
+is_a: OBI:0000278
+property_value: IAO:0000232 "creation date: 2018-11-27" xsd:string
+
+[Term]
+id: OGMS:0000118
+name: onset
+def: "A disease stage that marks the beginning of a disease" []
+is_a: OBI:0000278
+property_value: IAO:0000232 "creation date 2018-11-27" xsd:string
+
+[Term]
+id: OGMS:0000119
+name: acute onset
+def: "A disease stage with a rapid unfolding of signs and symptoms" []
+is_a: OGMS:0000118 ! onset
+property_value: IAO:0000232 "creation date 2018-11-27" xsd:string
+
+[Term]
+id: OGMS:0000120
+name: complete remission
+def: "A remission which is characterized by a prolonged lack of all manifestations of a disease" []
+is_a: OGMS:0000106 ! remission
+
+[Term]
+id: OGMS:0000121
+name: partial remission
+def: "A remission which is characterized by a prolonged lack of some manifestations of a disease" []
+is_a: OGMS:0000106 ! remission
+
+[Term]
+id: OGMS:0000122
+name: recovered from disease
+def: "A quality in which complete clearance of the disorder is attained; however, physiological 'memory' may persist" []
+is_a: BFO:0000019
+property_value: IAO:0000232 "creation date: 2018-11-27" xsd:string
+
+[Term]
+id: OGMS:0000123
+name: clinical data item
+def: "A data item that is about a patient and is the specified output of a health care process assay or diagnostic process" []
+is_a: IAO:0000027
+property_value: IAO:0000232 "creation date: 2018-11-27" xsd:string
+
+[Term]
+id: OGMS:0000124
+name: routine health care encounter
+def: "A health care encounter that is regularly scheduled for the purpose of health monitoring." []
+is_a: OGMS:0000099 ! outpatient encounter
+property_value: IAO:0000118 "routine clinical visit" xsd:string
+
+[Term]
+id: OGMS:0000125
+name: follow-up health care encounter
+def: "A health care encounter that is scheduled for the purpose of assessing a known set of specific issues" []
+is_a: OGMS:0000099 ! outpatient encounter
+property_value: IAO:0000118 "follow-up clinical visit" xsd:string
+
+[Term]
+id: OGMS:0000126
+name: congenital infection
+def: "A congenital disorder arising as a result of an infectious process" []
+is_a: OGMS:0000089 ! congenital disorder
+
+[Term]
+id: OGMS:0000127
+name: drug induced congenital malformation
+def: "A congenital disorder arising as a result of a drug exposure causing an anatomical abnormality" []
+is_a: OGMS:0000089 ! congenital disorder
+
+[Term]
+id: OGMS:0000128
+name: congenital process
+def: "A pathological bodily process that occurs in the fetus during fetal development" []
+is_a: OGMS:0000061 ! pathological bodily process
+
+[Term]
+id: OGMS:0000129
+name: physical sign
+def: "An abnormal material entity that is part of a patient and hypothesized to be clinically relevant." []
+is_a: BFO:0000040
+property_value: IAO:0000232 "Example: an abnormal growth, an inflammatory infiltrate, swollen tissue, distension" xsd:string
+
+[Term]
+id: OGMS:0000130
+name: allergic disease process
+def: "The process in which an allergic disease unfolds." []
+is_a: OGMS:0000061 ! pathological bodily process
+
+[Term]
+id: OGMS:0000131
+name: cancer process
+def: "The process in which cancer unfolds" []
+is_a: OGMS:0000061 ! pathological bodily process
+
+[Term]
+id: OGMS:0000132
+name: autoimmune disease process
+def: "The process in which an autoimmune disease unfolds." []
+is_a: OGMS:0000061 ! pathological bodily process
+
+[Term]
+id: OGMS:0000133
+name: progression stage
+is_a: OBI:0000278
+
+[Term]
+id: OGMS:0000134
+name: cancer progression stage
+is_a: OGMS:0000133 ! progression stage
+
+[Term]
+id: OGMS:0000135
+name: cancer progression stage 0
+def: "A cancer progression stage characterized by abnormal cellular growth contained within normal tissue boundaries (e.g. carcinoma in situ)." []
+is_a: OGMS:0000134 ! cancer progression stage
+
+[Term]
+id: OGMS:0000136
+name: cancer progression stage I
+def: "A cancer progression stage characterized by abnormal cellular growth that extends through normal local tissue boundaries as a contiguous mass." []
+is_a: OGMS:0000134 ! cancer progression stage
+
+[Term]
+id: OGMS:0000137
+name: cancer progression stage II
+def: "A cancer progression stage characterized by abnormal cellular growth that extends well beyond normal local tissue boundaries as a contiguous mass." []
+is_a: OGMS:0000134 ! cancer progression stage
+
+[Term]
+id: OGMS:0000138
+name: cancer progression stage III
+def: "A cancer progression stage characterized by abnormal cellular growth that extends through normal local tissue boundaries as a contiguous mass and includes metastasis to one or more regional draining lymph nodes." []
+is_a: OGMS:0000134 ! cancer progression stage
+
+[Term]
+id: OGMS:0000139
+name: cancer progression stage IV
+def: "A cancer progression stage characterized by abnormal cellular growth that extends through normal local tissue boundaries as a contiguous mass and includes metastasis to other distant tissues besides lymph nodes." []
+is_a: OGMS:0000134 ! cancer progression stage
+
+[Term]
+id: OGMS:0000140
+name: infectious disease process
+def: "The process in which an infectious disease unfolds" []
+is_a: OGMS:0000061 ! pathological bodily process
+
+[Term]
+id: OGMS:0000141
+name: processual sign
+def: "An abnormal processual entity occuring in a patient that is hypothesized to be clinically relevant." []
+is_a: BFO:0000015
+
+[Term]
+id: OGMS:0000142
+name: qualitative sign
+def: "An abnormal observable quality of a part of a patient that is hypothesized to be clinically relevant." []
+is_a: BFO:0000019
+property_value: IAO:0000232 "Example: the color of a rash; the shape of a melanoma" xsd:string
+
+[Term]
+id: OGMS:0000143
+name: transplantation
+def: "A therapeutic procedure in which a body part is transferred into a organism" []
+is_a: OGMS:0000112 ! therapeutic procedure
+
+[Term]
+id: OGMS:0000144
+name: solid organ transplant
+def: "A transplantation in which the body part is a non-fluid tissue" []
+is_a: OGMS:0000143 ! transplantation
+
+[Term]
+id: OGMS:0000145
+name: transfusion
+def: "A transplantation in which the body part is a bodily fluid" []
+is_a: OGMS:0000143 ! transplantation
+
+[Term]
+id: OGMS:0000146
+name: tissue disorder
+def: "A disorder of some macroscopic part of a tissue" []
+is_a: OGMS:0000045 ! disorder
+
+[Term]
+id: OGMS:0000147
+name: neoplasm
+def: "A tissue disorder that has resulted from a dysregulation of cell proliferation leading to a net increase in mass" []
+is_a: OGMS:0000146 ! tissue disorder
+
+[Term]
+id: OGMS:0000148
+name: medication role
+def: "A role borne by some material entity which can be delivered/administrated into some organism and the role is realized during a clinical treatment process aiming to treat symptoms, signs or diagnosed disease." []
+is_a: BFO:0000023
+property_value: IAO:0000116 "Originally OBIB_0000026" xsd:string
+
+[Term]
+id: OGMS:0000149
+name: patient-reported outcome
+def: "A data item that is about a patient’s health that comes directly from the patient. A patient reported outcome can include subjective feelings regarding symptoms, functions in daily life, physical, mental, emotional, spiritual, and social well-being, and satisfaction with healthcare that has been received." []
+comment: The outcome does not necessarily need to be related to a healthcare intervention. For example, it can be about a patient's overall quality of life related to a disease.
+synonym: "PRO" BROAD []
+is_a: IAO:0000027
+property_value: dc:contributor "https://orcid.org/0000-0001-9625-1899" xsd:string
+property_value: dc:contributor "https://orcid.org/0000-0001-9990-8331" xsd:string
+property_value: dc:contributor "https://orcid.org/0009-0003-7246-1252" xsd:string
+property_value: IAO:0000117 "https://orcid.org/0000-0001-6378-1703" xsd:string
+property_value: IAO:0000119 "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/patient-reported-outcome" xsd:string
+
+[Term]
+id: OGMS:0000150
+name: healthcare outcome report
+def: "A data item about a persont's health status or condition resulting from healthcare interventions, treatments, or services." []
+is_a: IAO:0000027
+property_value: dc:contributor "https://orcid.org/0000-0001-9990-8331" xsd:string
+property_value: dc:contributor "https://orcid.org/0009-0003-7246-1252" xsd:string
+property_value: IAO:0000117 "https://orcid.org/0000-0001-6378-1703" xsd:string
 

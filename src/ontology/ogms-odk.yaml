@@ -47,6 +47,10 @@ import_group:
     - id: cob
       module_type: slme
       slme_individuals: exclude
+    - id: go
+      module_type: filter
+      base_iris:
+        - http://purl.obolibrary.org/obo/GO_
 
 use_custom_import_module: TRUE
 robot_java_args: '-Xmx8G'

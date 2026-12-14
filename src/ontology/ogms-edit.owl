@@ -680,7 +680,7 @@ AnnotationAssertion(obo:IAO_0000117 obo:OGMS_0000085 "Albert Goldfain")
 AnnotationAssertion(obo:IAO_0000119 obo:OGMS_0000085 "https://philarchive.org/rec/SMITAO-12")
 AnnotationAssertion(obo:IAO_0000232 obo:OGMS_0000085 "creation date: 2009-11-24T04:51:11Z")
 AnnotationAssertion(rdfs:label obo:OGMS_0000085 "pain")
-SubClassOf(obo:OGMS_0000085 obo:OGMS_0000020)
+SubClassOf(obo:OGMS_0000085 obo:OGMS_0000060)
 
 # Class: obo:OGMS_0000086 (syndrome)
 

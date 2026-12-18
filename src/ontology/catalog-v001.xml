@@ -7,5 +7,7 @@
     <uri name="http://purl.obolibrary.org/obo/ogms/imports/iao_import.owl" uri="imports/iao_import.owl" />
     <uri name="http://purl.obolibrary.org/obo/ogms/imports/ido_import.owl" uri="imports/ido_import.owl" />
     <uri name="http://purl.obolibrary.org/obo/ogms/imports/omo_import.owl" uri="imports/omo_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/ogms/imports/cob_import.owl" uri="imports/cob_import.owl" />
+    <uri name="http://purl.obolibrary.org/obo/ogms/imports/go_import.owl" uri="imports/go_import.owl" />
   </group>
 </catalog>
